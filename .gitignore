@@ -707,3 +707,6 @@ doc/readthedocs/pencil-docker/.env
 !samples/1d-tests/Schwinger-MHD/idl/.run_directories.log
 !samples/1d-tests/Schwinger-MHD/idl/pc_build_tmp_*
 !samples/1d-tests/Schwinger-MHD/idl/.pc_build_history
+my-3d-mhd/src/
+my-3d-mhd/data/
+my-3d-mhd/pc_commands.log
