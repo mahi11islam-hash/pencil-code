@@ -21,6 +21,7 @@
   lupw_lnrho=T
 /
 &entropy_run_pars
+  lmultilayer=F
   iheatcond='chi-const',chi=1E-9, chi_t=.1
   lupw_ss=T
 /
