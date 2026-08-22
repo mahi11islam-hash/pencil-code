@@ -1,3 +1,0 @@
-!  -*-f90-*-  (for Emacs)    vim:set filetype=fortran:  (for vim)
-integer, parameter :: ncpus=1,nprocz=1,nprocy=ncpus/nprocz,nprocx=1
-integer, parameter :: nxgrid=512,nygrid=1,nzgrid=1

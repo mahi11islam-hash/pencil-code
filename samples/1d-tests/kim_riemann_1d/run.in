@@ -20,7 +20,6 @@
   eta=0.0
   iresistivity='eta-shock'
   eta_shock=1.0
-  B_ext=0.0, 1.0, 0.0
 /
 &viscosity_run_pars
   ivisc='nu-shock'
