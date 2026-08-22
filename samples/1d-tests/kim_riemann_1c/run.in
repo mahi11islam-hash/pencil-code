@@ -1,31 +1,30 @@
 !  -*-f90-*-  (for Emacs)    vim:set filetype=fortran:  (for vim)
 &run_pars
   cvsid='$Id$'
-  nt=5000, it1=10, cdt=0.4, cdtv=0.4, isave=50, itorder=3,
-  dsnap=0.16, dvid=0.16, tmax=0.16
-  lpencil_check=T
-  bcx = 's','s','s','s','a2','a2','a2'
+  nt=15000, it1=50, isave=1000, itorder=3
+  dsnap=0.02, dvid=0.01
+  tmax=0.20
+  dtmin=1.0e-10
+  max_walltime=86400
 /
 &eos_run_pars
 /
 &hydro_run_pars
+  lupw_uu=T
 /
 &density_run_pars
-  cdiffrho=0.
   lupw_lnrho=T
   idiff='shock'
-  diffrho_shock=1.0
+  diffrho_shock=2.0
 /
 &magnetic_run_pars
-  eta=0.0
+  lupw_aa=T
   iresistivity='eta-shock'
-  eta_shock=1.0
+  eta_shock=5.0
 /
 &viscosity_run_pars
   ivisc='nu-shock'
-  nu_shock=1.0
+  nu_shock=5.0
 /
-
 &shock_run_pars
-  lforce_periodic_shockviscosity=T
 /
