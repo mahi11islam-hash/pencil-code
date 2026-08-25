@@ -1,0 +1,25 @@
+!  -*-f90-*-  (for Emacs)    vim:set filetype=fortran:  (for vim)
+&init_pars
+  cvsid='$Id$'
+  xyz0  = 0.0, 0.0, 0.0,
+  xyz1  = 1.0, 1.0, 1.0,
+  lperi = F , T , T,
+  bcx = 's','s','s','s','a2','a2','a2', 's'
+/
+&eos_init_pars
+  cs0=1.0, rho0=1.0, gamma=1.0
+/
+&hydro_init_pars
+  xjump_mid = 0.5
+  inituu='xjump', uu_left=1.2, uu_right=0.0, widthuu=0.005
+  uy_left=0.01, uy_right=0.0, uz_left=0.5, uz_right=0.0
+/
+&density_init_pars
+  xjump_mid = 0.5
+  initlnrho='xjump', rho_left=1.08, rho_right=1.0, widthlnrho=0.005
+/
+&magnetic_init_pars
+  initaa='xjump', by_left=1.0155412503859613, by_right=1.1283791670955126, widthaa=0.005, bz_left=0.5641895835477563, bz_right=0.5641895835477563
+  B0_ext=0.8462843753216345, 0.0, 0.0
+  x0aa=0.5
+/
