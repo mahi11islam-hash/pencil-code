@@ -2412,10 +2412,7 @@ module Magnetic
         case ('bipolar'); call bipolar(amplaa(j),f,iaa,kx_aa(j),ky_aa(j),kz_aa(j))
         case ('bipolar_restzero'); call bipolar_restzero(amplaa(j),f,iaa,kx_aa(j),ky_aa(j))
         case ('vecpatternxy'); call vecpatternxy(amplaa(j),f,iaa,kx_aa(j),ky_aa(j),kz_aa(j))
-        case ('xjump')
-          x = x - x0aa
-          call bjump(f,iaa,by_left,by_right,bz_left,bz_right,widthaa(1),'x')
-          x = x + x0aa
+        case ('xjump'); call bjump(f,iaa,by_left,by_right,bz_left,bz_right,widthaa(j),'x',x0aa)
         case ('x-point_xy'); call xpoint(amplaa(j),f,iaz,center1_x,center1_y)
         case ('x-point_xy2'); call xpoint2(amplaa(j),f,iaz,center1_x,center1_y)
         case ('sinxsinz'); call sinxsinz(amplaa(j),f,iaa,kx_aa(j),ky_aa(j),kz_aa(j))

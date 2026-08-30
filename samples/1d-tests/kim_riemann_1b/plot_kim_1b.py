@@ -10,9 +10,9 @@ elif os.path.exists('python'):
 import pencil as pc
 
 datadir = 'data' if os.path.exists('data') else 'samples/1d-tests/kim_riemann_1b/data'
-var = pc.read.var(datadir=datadir, trimall=True, magic=['bb'])
+var = pc.read.var(datadir=datadir, trimall=True, magic=['bb', 'rho'])
 
-rho = np.exp(var.lnrho).squeeze()
+rho = var.rho.squeeze()
 ux = var.uu[0].squeeze()
 uy = var.uu[1].squeeze()
 uz = var.uu[2].squeeze()
