@@ -1545,7 +1545,7 @@ module Initcond
 !
     endsubroutine jump
 !***********************************************************************
-    subroutine bjump(f,i,fyleft,fyright,fzleft,fzright,width,dir)
+    subroutine bjump(f,i,fyleft,fyright,fzleft,fzright,width,dir,x0)
 !
 !  jump in B-field (in terms of magnetic vector potential)
 !
@@ -1557,9 +1557,17 @@ module Initcond
       real, dimension (mx) :: profy,profz,alog_cosh_xwidth
       real :: fyleft,fyright,fzleft,fzright,width
       character(len=*) :: dir
+      real, optional :: x0
+      real :: x0_val
 !
 !  jump; check direction
 !
+      if (present(x0)) then
+        x0_val = x0
+      else
+        x0_val = 0.0
+      endif
+
       select case (dir)
 !
 !  use correct signs when calling this routine
@@ -1569,10 +1577,10 @@ module Initcond
 !  alog(cosh(x/width)) =
 !
       case ('x')
-        alog_cosh_xwidth=abs(x/width)+log(.5*(1.+exp(-2*abs(x/width))))
-        profz=.5*(fyright+fyleft)*x &
+        alog_cosh_xwidth=abs((x-x0_val)/width)+log(.5*(1.+exp(-2*abs((x-x0_val)/width))))
+        profz=.5*(fyright+fyleft)*(x-x0_val) &
              +.5*(fyright-fyleft)*width*alog_cosh_xwidth
-        profy=.5*(fzright+fzleft)*x &
+        profy=.5*(fzright+fzleft)*(x-x0_val) &
              +.5*(fzright-fzleft)*width*alog_cosh_xwidth
         f(:,:,:,i+1)=f(:,:,:,i+1)+spread(spread(profy,2,my),3,mz)
         f(:,:,:,i+2)=f(:,:,:,i+2)-spread(spread(profz,2,my),3,mz)
